@@ -43,10 +43,29 @@ Note: The password is not securely hidden. Anyone familiar with browser extensio
 - `popup.js` handles text entered manually in a popup text area. It is not the same mechanism as the background key-capture flow.
 - `index.html` is a separate color-toggle demonstration, not the extension's password interface.
 
-## License and Usage Rights
+## License and Attribution
 
 You are free to download, use, and modify this project for personal and educational purposes.
-
 You may configure your own Web3Forms access key and email address.
-
 If you redistribute or publish a modified version, please provide proper attribution.
+
+## Download the Source Code
+
+### Method 1: Git Clone
+
+Make sure Git is installed, then open Terminal, Command Prompt, or PowerShell and run:
+
+```bash
+git clone https://github.com/sha-f1n/BKE-Browser-Keylogger-Extension.git
+```
+
+This will download the repository to your computer.
+
+### Method 2: Download ZIP
+
+1. Open this repository on GitHub.
+2. Click **Code**.
+3. Select **Download ZIP**.
+4. Extract the downloaded archive.
+
+You can then inspect or modify the source files locally.
