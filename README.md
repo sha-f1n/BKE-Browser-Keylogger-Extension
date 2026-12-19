@@ -1,2 +1,52 @@
-# BKE-Browser-Keylogger-Extension
-An educational browser extension experiment demonstrating keyboard-event handling and form submission.
+# BKE - Browser Keylogger Extension
+
+**Entirely for educational purposes.**
+
+## Usage
+
+BKE is a browser-extension experiment that demonstrates keyboard-event handling, local log storage, and automatic form/email submission. The supplied background and content scripts capture key presses on web pages and submit the collected text through Web3Forms/Email.
+
+### How Keystrokes Are Captured
+
+- Uses JavaScript's `keydown` event to detect key presses.
+- `event.key` identifies the pressed key.
+- Backspace is replaced with 🦘.
+- Enter is converted into a new line.
+- Shift, Ctrl, Alt, Tab, CapsLock and Meta are ignored.
+- Each detected key is sent to the background script for processing.
+
+**Use only in a controlled test environment with the explicit knowledge and consent of everyone whose input could be recorded.** Do not use it to monitor other people, capture passwords, or collect private information.
+
+## Tutorial and setup
+
+The current source is not ready for public distribution. Before demonstrating it:
+
+1. Use a dedicated test browser profile and a test page containing dummy text only.
+2. Create a Web3Forms account if you do not already have one, then replace the access key and email address with your own in `popup.html`, `background.js` and `popup.js`.
+3. Choose your desired keypress target. It is currently set to `30` in `popup.js`.
+4. After configuring the files with your access key and email address, install the extension using **Load Unpacked** from the browser's Extensions page.
+
+The extension cannot run on restricted browser pages such as `chrome://` pages. The project works on Chrome, Microsoft Edge and Brave.
+
+## Password note
+
+**Requested password:** `qwerty` (case-sensitive).
+
+Note: The password is not securely hidden. Anyone familiar with browser extensions can easily discover it by locating and inspecting the extension's source files.
+
+## Important behavior in the supplied code
+
+- `content.js` listens for keyboard events on web pages and forwards key values to the extension background script.
+- `background.js` stores the received text and submits it to Web3Forms when the stored text reaches at least 30 characters.
+- The current code counts **characters/keystrokes, not words**. It does not implement a 30-word threshold.
+- The current background script does not reset the log after a successful submission. Once the 30-character threshold is reached, later key presses can trigger further submissions.
+- `popup.js` handles text entered manually in a popup text area. It is not the same mechanism as the background key-capture flow.
+- `index.html` is a separate color-toggle demonstration, not the extension's password interface.
+
+## License and Usage Rights
+
+You are free to download, use, and modify this project for personal and educational purposes.
+
+You may configure your own Web3Forms access key and email address.
+
+If you redistribute or publish a modified version, please provide proper attribution.

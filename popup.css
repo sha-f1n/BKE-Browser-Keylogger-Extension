@@ -1,0 +1,361 @@
+:root {
+    color-scheme: dark;
+    font-family: "Segoe UI", Arial, sans-serif;
+    background: #0b0f17;
+    color: #e8edf7;
+    --surface: #121a27;
+    --surface-raised: #172131;
+    --border: #29364a;
+    --muted: #8996aa;
+    --subtle: #647187;
+    --accent: #7777f6;
+    --accent-hover: #6967ed;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    width: 380px;
+    min-height: 450px;
+    background:
+        radial-gradient(ellipse at 50% -18%, rgba(103, 99, 245, 0.18), transparent 58%),
+        #0b0f17;
+    color: #e8edf7;
+    font-family: "Segoe UI", Arial, sans-serif;
+}
+
+/* Retained utility class from the original popup stylesheet. */
+.on {
+    display: none !important;
+}
+
+/* Password screen */
+.pin-container {
+    min-height: 450px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 30px;
+}
+
+.pin-card {
+    width: 100%;
+    max-width: 310px;
+    text-align: center;
+}
+
+.pin-icon,
+.brand-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex: 0 0 auto;
+    background: linear-gradient(140deg, #7777f6, #965df2);
+    color: #fff;
+    font-weight: 800;
+    box-shadow: 0 9px 26px rgba(104, 94, 240, 0.22);
+}
+
+.pin-icon {
+    width: 58px;
+    height: 58px;
+    margin: 0 auto 22px;
+    border: 1px solid rgba(255, 255, 255, 0.13);
+    border-radius: 18px;
+    font-size: 27px;
+}
+
+.eyebrow {
+    margin-bottom: 9px;
+    color: #9295ff;
+    font-size: 9px;
+    font-weight: 750;
+    letter-spacing: 2px;
+}
+
+.pin-card h1 {
+    font-size: 22px;
+    font-weight: 700;
+    letter-spacing: -0.55px;
+}
+
+.pin-description {
+    margin: 9px 0 25px;
+    color: var(--muted);
+    font-size: 12px;
+}
+
+#pinInput {
+    display: block;
+    width: 100%;
+    padding: 14px 15px;
+    border: 1px solid var(--border);
+    border-radius: 11px;
+    outline: none;
+    background: #131c2a;
+    color: #eef2ff;
+    font: inherit;
+    font-size: 13px;
+    text-align: center;
+    letter-spacing: 3px;
+    transition: border-color 160ms ease, box-shadow 160ms ease, background 160ms ease;
+}
+
+#pinInput::placeholder {
+    color: #667389;
+    letter-spacing: 0.4px;
+}
+
+#pinInput:focus {
+    border-color: #8585ff;
+    background: #161f30;
+    box-shadow: 0 0 0 3px rgba(119, 119, 246, 0.13);
+}
+
+#pinInput:not(:placeholder-shown):invalid {
+    border-color: #8a5260;
+}
+
+.pin-hint {
+    margin-top: 14px;
+    color: var(--subtle);
+    font-size: 10px;
+    line-height: 1.5;
+}
+
+.visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+}
+
+/* CSS-only unlock. The required pattern accepts qwerty in any letter case. */
+#appView {
+    display: none;
+}
+
+body:has(#pinInput:valid) #pinView {
+    display: none;
+}
+
+body:has(#pinInput:valid) #appView {
+    display: block;
+}
+
+/* Main extension interface */
+.app-container {
+    padding: 22px 22px 17px;
+}
+
+.app-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 25px;
+}
+
+.brand {
+    display: flex;
+    min-width: 0;
+    align-items: center;
+    gap: 11px;
+}
+
+.brand-icon {
+    width: 42px;
+    height: 42px;
+    border-radius: 13px;
+    font-size: 21px;
+}
+
+.brand-copy h1 {
+    color: #f1f4fb;
+    font-size: 15px;
+    font-weight: 720;
+    letter-spacing: -0.35px;
+}
+
+.brand-copy p {
+    margin-top: 4px;
+    color: var(--muted);
+    font-size: 10px;
+}
+
+.status {
+    display: inline-flex;
+    flex: 0 0 auto;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 9px;
+    border: 1px solid #28513f;
+    border-radius: 20px;
+    background: #13271f;
+    color: #80e4a9;
+    font-size: 9px;
+    font-weight: 650;
+}
+
+.status-dot,
+.live-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: #55d98e;
+    box-shadow: 0 0 8px rgba(85, 217, 142, 0.45);
+}
+
+.contact-container {
+    display: flex;
+    flex-direction: column;
+    gap: 13px;
+}
+
+.field-group {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+}
+
+.field-group label,
+.section-heading label {
+    color: #cdd5e3;
+    font-size: 11px;
+    font-weight: 650;
+}
+
+.contacts-input {
+    width: 100%;
+    min-height: 40px;
+    padding: 10px 12px;
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    outline: none;
+    background: var(--surface);
+    color: #e8edf7;
+    font-family: inherit;
+    font-size: 11px;
+    transition: border-color 160ms ease, box-shadow 160ms ease;
+}
+
+.contacts-input:focus {
+    border-color: #7777f6;
+    box-shadow: 0 0 0 3px rgba(119, 119, 246, 0.11);
+}
+
+.section-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: 7px;
+}
+
+.live-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    color: #9295ff;
+    font-size: 9px;
+    font-weight: 750;
+    letter-spacing: 1.2px;
+}
+
+.live-dot {
+    width: 5px;
+    height: 5px;
+    background: #9295ff;
+    box-shadow: 0 0 7px rgba(146, 149, 255, 0.55);
+}
+
+textarea {
+    display: block;
+    width: 100%;
+    min-height: 185px;
+    padding: 13px;
+    resize: vertical;
+    border: 1px solid #263247;
+    border-radius: 10px;
+    outline: none;
+    background: #090e17;
+    color: #bdc9dc;
+    font-family: Consolas, "Courier New", monospace;
+    font-size: 10px;
+    line-height: 1.65;
+}
+
+textarea:focus {
+    border-color: #7777f6;
+    box-shadow: 0 0 0 3px rgba(119, 119, 246, 0.09);
+}
+
+textarea::placeholder {
+    color: #59667b;
+}
+
+.buttons {
+    display: flex;
+    gap: 10px;
+    margin-top: 2px;
+}
+
+.contact-button {
+    min-height: 40px;
+    border-radius: 9px;
+    cursor: pointer;
+    font-family: inherit;
+    font-size: 11px;
+    font-weight: 700;
+    transition: background 160ms ease, border-color 160ms ease, transform 160ms ease;
+}
+
+.contact-button:active {
+    transform: translateY(1px);
+}
+
+.contact-button:focus-visible {
+    outline: 2px solid #a3a3ff;
+    outline-offset: 2px;
+}
+
+.send-button {
+    flex: 1;
+    border: 1px solid transparent;
+    background: linear-gradient(135deg, #7373f3, #655ee8);
+    color: #fff;
+}
+
+.send-button:hover {
+    background: linear-gradient(135deg, #8585ff, #746df4);
+}
+
+.clear-button {
+    width: 108px;
+    border: 1px solid #303d52;
+    background: #192334;
+    color: #c9d2e1;
+}
+
+.clear-button:hover {
+    border-color: #46536b;
+    background: #202c40;
+}
+
+footer {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 21px;
+    padding-top: 12px;
+    border-top: 1px solid #202b3b;
+    color: #69778d;
+    font-size: 9px;
+}
