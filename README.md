@@ -23,7 +23,7 @@ The current source is not ready for public distribution. Before demonstrating it
 
 1. Use a dedicated test browser profile and a test page for dummy typing only.
 2. Create a Web3Forms account if you do not already have one and create a new form and use your email address, copy the access key & replace the access key and email address with your own in `popup.html`, `background.js` and `popup.js`.
-3. Choose your desired keypress/keystroke target. It is currently set to `30` in `popup.js`.
+3. Choose your desired keypress/keystroke target. It is currently set to `30` in `popup.js`.- "const CHARACTER_LIMIT = 30;"
 4. After configuring the files with your access key and email address, install the extension using **Load Unpacked** from the browser's Extensions page.
 
 The extension cannot run on restricted browser pages such as `chrome://` pages. The project works on Chrome, Microsoft Edge and Brave.
