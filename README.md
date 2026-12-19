@@ -21,7 +21,7 @@ BKE is a browser-extension experiment that demonstrates keyboard-event handling,
 
 The current source is not ready for public distribution. Before demonstrating it:
 
-1. Use a dedicated test browser profile and a test page containing dummy text only.
+1. Use a dedicated test browser profile and a test page for dummy typing only.
 2. Create a Web3Forms account if you do not already have one, then replace the access key and email address with your own in `popup.html`, `background.js` and `popup.js`.
 3. Choose your desired keypress target. It is currently set to `30` in `popup.js`.
 4. After configuring the files with your access key and email address, install the extension using **Load Unpacked** from the browser's Extensions page.
