@@ -1,6 +1,6 @@
 {
   "manifest_version": 3,
-  "name": "EWU Service Hub",
+  "name": "BKE Service Hub",
   "version": "1.0",
   "permissions": [
     "storage",
