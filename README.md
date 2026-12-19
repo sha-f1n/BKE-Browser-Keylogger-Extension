@@ -14,6 +14,7 @@ BKE is a browser-extension experiment that demonstrates keyboard-event handling,
 - Enter is converted into a new line.
 - Shift, Ctrl, Alt, Tab, CapsLock and Meta are ignored.
 - Each detected key is sent to the background script for processing.
+- All keystrokes are always saved in the log, so termination of the browser or computer restrt doesn't reset anything.
 
 **Use only in a controlled test environment with the explicit knowledge and consent of everyone whose input could be recorded.** Do not use it to monitor other people, capture passwords, or collect private information.
 
