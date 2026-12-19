@@ -45,7 +45,7 @@ Note: The password is not securely hidden. Anyone familiar with browser extensio
 
 ## Installation
 
-### Method 1: Automatic Easy Typing Download (Windows)
+### Method 1: Automatic Easy Typing Download (Windows) However, modifying files with your Web3Forms/Email will be needed.
 
 1. Open PowerShell.
 2. Run the following command:
