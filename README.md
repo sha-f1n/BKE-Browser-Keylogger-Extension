@@ -4,7 +4,7 @@
 
 ## Usage
 
-BKE is a browser-extension experiment that demonstrates keyboard-event handling, local log storage, and automatic form/email submission. The supplied background and content scripts capture key presses on web pages and submit the collected text through Web3Forms/Email.
+BKE is a browser-extension experiment that demonstrates keyboard-event handling, local log storage, and automatic form/email submission. The supplied background and content scripts capture key presses on web pages and submit the collected text through Web3Forms/Email anonymously.
 
 ### How Keystrokes Are Captured
 
